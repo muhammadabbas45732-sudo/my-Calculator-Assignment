@@ -1,0 +1,41 @@
+
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Calculator GUI",
+            "type": "shell",
+            "command": "C:/msys64/ucrt64/bin/g++.exe",
+            "args": [
+                "main.cpp",
+                "-o",
+                "calculator.exe",
+                "-std=c++17",
+                "-IC:/msys64/ucrt64/include",
+                "-LC:/msys64/ucrt64/lib",
+                "-lraylib",
+                "-lopengl32",
+                "-lgdi32",
+                "-lwinmm"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": ["$gcc"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "Run Calculator GUI",
+            "type": "shell",
+            "command": "${workspaceFolder}/calculator.exe",
+            "dependsOn": "Build Calculator GUI",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        }
+    ]
+}
